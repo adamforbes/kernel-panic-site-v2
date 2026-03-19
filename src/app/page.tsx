@@ -1,95 +1,107 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+
+import { useState } from 'react';
+import { useScrollProgress } from '@/components/useScrollProgress';
+import Win95Window from '@/components/Win95Window';
+import PitchWindow from '@/components/windows/PitchWindow';
+import LogoWindow from '@/components/windows/LogoWindow';
+import GalleryWindow from '@/components/windows/GalleryWindow';
+import TutorialWindow from '@/components/windows/TutorialWindow';
+import NewsletterWindow from '@/components/windows/NewsletterWindow';
+import BuyWindow from '@/components/windows/BuyWindow';
+import CreditsWindow from '@/components/windows/CreditsWindow';
+import styles from './page.module.css';
+
+const HERO_IMAGE = 'https://res.cloudinary.com/dkcuvaird/image/upload/v1768516328/kernel-panic_mockup_b90knu.png';
+
+const thresholds = {
+  pitch: 0.10,
+  logo: 0.20,
+  gallery: 0.32,
+  tutorial: 0.45,
+  newsletter: 0.58,
+  buy: 0.70,
+  credits: 0.72,
+};
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const progress = useScrollProgress();
+  const [tutorialTitle, setTutorialTitle] = useState('setup_wizard.exe — Step 1 of 4');
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+  return (
+    <div className={styles.scrollContainer}>
+      {/* Desktop wallpaper — fixed hero */}
+      <div className={styles.desktop}>
+        <img
+          src={HERO_IMAGE}
+          alt="Kernel Panic board game box"
+          className={styles.heroImage}
+        />
+      </div>
+
+      {/* Window 1 — Pitch */}
+      <Win95Window
+        title="tagline.txt"
+        visible={progress >= thresholds.pitch}
+        className={styles.windowPitch}
+        style={undefined}
+      >
+        <PitchWindow />
+      </Win95Window>
+
+      {/* Window 2 — Logo */}
+      <Win95Window
+        title="logo_final_final2.png"
+        visible={progress >= thresholds.logo}
+        className={styles.windowLogo}
+      >
+        <LogoWindow />
+      </Win95Window>
+
+      {/* Window 3 — Gallery */}
+      <Win95Window
+        title="components.png"
+        visible={progress >= thresholds.gallery}
+        className={styles.windowGallery}
+      >
+        <GalleryWindow />
+      </Win95Window>
+
+      {/* Window 4 — Tutorial */}
+      <Win95Window
+        title={tutorialTitle}
+        visible={progress >= thresholds.tutorial}
+        className={styles.windowTutorial}
+      >
+        <TutorialWindow onTitleUpdate={setTutorialTitle} />
+      </Win95Window>
+
+      {/* Window 5 — Newsletter */}
+      <Win95Window
+        title="patch_notes_signup.txt"
+        visible={progress >= thresholds.newsletter}
+        className={styles.windowNewsletter}
+      >
+        <NewsletterWindow />
+      </Win95Window>
+
+      {/* Window 6 — Buy Now */}
+      <Win95Window
+        title="BUY_NOW.exe"
+        visible={progress >= thresholds.buy}
+        className={styles.windowBuy}
+      >
+        <BuyWindow />
+      </Win95Window>
+
+      {/* Window 7 — Credits */}
+      <Win95Window
+        title="credits.txt"
+        visible={progress >= thresholds.credits}
+        className={styles.windowCredits}
+      >
+        <CreditsWindow />
+      </Win95Window>
     </div>
   );
 }

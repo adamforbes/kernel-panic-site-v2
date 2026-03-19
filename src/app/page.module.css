@@ -1,165 +1,97 @@
-.page {
-  --gray-rgb: 0, 0, 0;
-  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
-  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-
-  display: grid;
-  grid-template-rows: 20px 1fr 20px;
-  align-items: center;
-  justify-items: center;
-  min-height: 100svh;
-  padding: 80px;
-  gap: 64px;
-  font-family: var(--font-geist-sans);
+.scrollContainer {
+  height: 600vh;
+  position: relative;
 }
 
-@media (prefers-color-scheme: dark) {
-  .page {
-    --gray-rgb: 255, 255, 255;
-    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
-    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-  }
+.desktop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
 }
 
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  grid-row-start: 2;
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.main ol {
-  font-family: var(--font-geist-mono);
-  padding-left: 0;
-  margin: 0;
-  font-size: 14px;
-  line-height: 24px;
-  letter-spacing: -0.01em;
-  list-style-position: inside;
+/* Window positions — pre-baked, slightly off-center, cascading */
+.windowPitch {
+  top: 18%;
+  left: 8%;
+  width: 420px;
+  z-index: 10;
+  transform: rotate(-1.5deg) scale(0.95);
+}
+.windowPitch[data-visible="true"] {
+  transform: rotate(-1.5deg) scale(1);
 }
 
-.main li:not(:last-of-type) {
-  margin-bottom: 8px;
+.windowLogo {
+  top: 12%;
+  left: 25%;
+  width: 380px;
+  z-index: 20;
+  transform: rotate(1deg) scale(0.95);
+}
+.windowLogo[data-visible="true"] {
+  transform: rotate(1deg) scale(1);
 }
 
-.main code {
-  font-family: inherit;
-  background: var(--gray-alpha-100);
-  padding: 2px 4px;
-  border-radius: 4px;
-  font-weight: 600;
+.windowGallery {
+  top: 8%;
+  right: 6%;
+  width: 400px;
+  z-index: 30;
+  transform: rotate(2.5deg) scale(0.95);
+}
+.windowGallery[data-visible="true"] {
+  transform: rotate(2.5deg) scale(1);
 }
 
-.ctas {
-  display: flex;
-  gap: 16px;
+.windowTutorial {
+  top: 38%;
+  left: 15%;
+  width: 440px;
+  z-index: 40;
+  transform: rotate(-0.8deg) scale(0.95);
+}
+.windowTutorial[data-visible="true"] {
+  transform: rotate(-0.8deg) scale(1);
 }
 
-.ctas a {
-  appearance: none;
-  border-radius: 128px;
-  height: 48px;
-  padding: 0 20px;
-  border: none;
-  border: 1px solid transparent;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  line-height: 20px;
-  font-weight: 500;
+.windowNewsletter {
+  bottom: 18%;
+  left: 5%;
+  width: 360px;
+  z-index: 50;
+  transform: rotate(1.8deg) scale(0.95);
+}
+.windowNewsletter[data-visible="true"] {
+  transform: rotate(1.8deg) scale(1);
 }
 
-a.primary {
-  background: var(--foreground);
-  color: var(--background);
-  gap: 8px;
+.windowBuy {
+  top: 15%;
+  right: 12%;
+  width: 320px;
+  z-index: 70;
+  transform: rotate(-2deg) scale(0.95);
+}
+.windowBuy[data-visible="true"] {
+  transform: rotate(-2deg) scale(1);
 }
 
-a.secondary {
-  border-color: var(--gray-alpha-200);
-  min-width: 180px;
+.windowCredits {
+  bottom: 8%;
+  right: 5%;
+  width: 280px;
+  z-index: 60;
+  transform: rotate(0.5deg) scale(0.95);
 }
-
-.footer {
-  grid-row-start: 3;
-  display: flex;
-  gap: 24px;
-}
-
-.footer a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.footer img {
-  flex-shrink: 0;
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-
-  .footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-}
-
-@media (max-width: 600px) {
-  .page {
-    padding: 32px;
-    padding-bottom: 80px;
-  }
-
-  .main {
-    align-items: center;
-  }
-
-  .main ol {
-    text-align: center;
-  }
-
-  .ctas {
-    flex-direction: column;
-  }
-
-  .ctas a {
-    font-size: 14px;
-    height: 40px;
-    padding: 0 16px;
-  }
-
-  a.secondary {
-    min-width: auto;
-  }
-
-  .footer {
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+.windowCredits[data-visible="true"] {
+  transform: rotate(0.5deg) scale(1);
 }
